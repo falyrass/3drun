@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: 3drun
+    runtime: node
+    plan: free
+    region: frankfurt
+    branch: multiplayer
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: PORT
+        value: "10000"

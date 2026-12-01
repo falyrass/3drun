@@ -134,6 +134,15 @@
         }
     </script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/nipplejs/0.10.1/nipplejs.min.js"></script>
+    <!-- URL du serveur Socket.IO (Render). Remplacer par l'URL du service Render. -->
+    <meta name="server-url" content="">
+    <script>
+        // Priorité : meta[server-url] non vide, sinon même origine
+        (function () {
+            var m = document.querySelector('meta[name="server-url"]');
+            window.__SERVER_URL__ = (m && m.content.trim()) ? m.content.trim() : window.location.origin;
+        })();
+    </script>
 
     <script type="module">
         // Forcer le rechargement en cas de mise à jour
