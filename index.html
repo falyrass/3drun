@@ -156,7 +156,7 @@
         import { initMap, preloadMapAssets, collidableObjects, mapBounds } from './map.js?v=20260310-002';
         import { MultiplayerClient } from './client.js?v=20260309-001';
         import { WebRTCAudioManager } from './webrtc-audio.js?v=20260309-001';
-        import { initJoystick, updateMovement, moveData } from './player-controller.js?v=20260310-002';
+        import { initControls, updateMovement, moveData } from './player-controller.js?v=20261201-001';
 
         let scene, camera, renderer, mixer, clock, model, controls;
         let walkAction, idleAction;
@@ -322,7 +322,7 @@
                 }
                 
                 document.getElementById('loader').style.display = 'none';
-                initJoystick();
+                initControls();
                 animate();
             });
 
